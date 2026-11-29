@@ -1,5 +1,7 @@
 import {Link, useSearchParams} from 'react-router-dom';
 import {ArrowRight, Building2, Check, MapPin, Phone, User} from 'lucide-react';
+import paragBarotPhoto from '../assets/images/parag-barot-contact.png';
+import {MediaFrame} from '../components/MediaFrame';
 import {siteConfig} from '../config/siteConfig';
 import {services} from '../data/services';
 import {usePageMeta} from '../hooks/usePageMeta';
@@ -67,6 +69,17 @@ export function ContactPage() {
                 <h2 className="mt-2 font-[var(--font-display)] text-2xl font-bold text-[#101828] dark:text-[#FFFFFF]">
                   {siteConfig.legalName}
                 </h2>
+
+                <div className="mt-5 max-w-sm lg:max-w-none">
+                  <MediaFrame
+                    src={paragBarotPhoto}
+                    alt={`Portrait of ${siteConfig.ownerName}, primary contact for ${siteConfig.legalName}`}
+                    fallbackTitle={siteConfig.ownerName}
+                    aspectClassName="aspect-[4/3] w-full"
+                    className="rounded-lg"
+                    priority
+                  />
+                </div>
 
                 <dl className="mt-6 space-y-5 border-t border-[#E4E7EC] pt-6 text-sm dark:border-[#263244]">
                   <div className="flex items-start gap-3">

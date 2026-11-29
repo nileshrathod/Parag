@@ -119,6 +119,7 @@ Content is centralized so updates require minimal file edits:
 
 ## Troubleshooting
 
+- **`Get Pages site failed ... Error: Not Found`**: Making a repository public does not automatically initialize GitHub Pages, and the default `GITHUB_TOKEN` cannot create a Pages site for the first time. Open **Settings → Pages → Build and deployment → Source**, select **GitHub Actions**, and re-run the workflow.
 - **404 on page refresh on GitHub Pages**: Verify that `bun run build` generated `dist/404.html` and that **Settings → Pages → Source** is set to **GitHub Actions** (not deploying from a raw branch folder).
 - **Broken CSS/JS/image paths on a project subpath**: Confirm `VITE_BASE_PATH` includes leading and trailing slashes (for example, `/Parag/`). `vite.config.ts` normalizes slashes automatically when `VITE_BASE_PATH` is set.
 - **Custom domain still loading subpath URLs**: Check **Settings → Secrets and variables → Actions → Variables** and ensure `VITE_BASE_PATH` is set to `/`, then re-run the workflow.

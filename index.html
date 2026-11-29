@@ -77,11 +77,17 @@
           var prefersDark =
             window.matchMedia &&
             window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (storedTheme === 'dark' || (!storedTheme && prefersDark)) {
-            document.documentElement.classList.add('dark');
-          } else {
-            document.documentElement.classList.remove('dark');
-          }
+          var resolvedTheme =
+            storedTheme === 'dark' || storedTheme === 'light'
+              ? storedTheme
+              : prefersDark
+                ? 'dark'
+                : 'light';
+          document.documentElement.classList.toggle(
+            'dark',
+            resolvedTheme === 'dark',
+          );
+          document.documentElement.style.colorScheme = resolvedTheme;
         } catch (e) {}
 
         try {
