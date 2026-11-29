@@ -40,20 +40,25 @@ jobs:
 
       - name: Build production bundle
         env:
-          CUSTOM_BASE_PATH: ${{ vars.VITE_BASE_PATH }}
-          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          PAGES_CONFIGURED: ${{ steps.pages.outcome }}
-          REPO_NAME: ${{ github.event.repository.name }}
+          # Custom domain https://shivshilp.com/ is served from the domain root "/".
+          VITE_BASE_PATH: /
         run: |
-          if [ -n "$CUSTOM_BASE_PATH" ]; then
-            export VITE_BASE_PATH="$CUSTOM_BASE_PATH"
-          elif [ "$PAGES_CONFIGURED" = "success" ]; then
-            export VITE_BASE_PATH="${PAGES_BASE_PATH:-/}"
-          else
-            export VITE_BASE_PATH="/${REPO_NAME}/"
-          fi
           echo "Building with VITE_BASE_PATH=${VITE_BASE_PATH}"
           bun run build
+
+      - name: Verify root asset paths in build output
+        run: |
+          if grep -q '/Parag/' dist/index.html; then
+            echo "::error::dist/index.html still references the old /Parag/ subpath."
+            exit 1
+          fi
+          for asset in $(grep -oE '/assets/[^"]+\.(js|css)' dist/index.html); do
+            if [ ! -f "dist${asset}" ]; then
+              echo "::error::Referenced asset dist${asset} is missing from build output."
+              exit 1
+            fi
+          done
+          echo "Verified root-relative CSS and JS assets in dist/index.html."
 
       - name: Verify GitHub Pages is enabled
         if: steps.pages.outcome != 'success'
